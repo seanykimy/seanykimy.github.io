@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#34383c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Sean Kim · Digital Business Card">
+<title>Sean Kim · Digital Business Card</title>
+<style>
+/*
+  Own look — the English edition of a brushed titanium calling card:
+  cool satin silver with engraved graphite lettering, the official Hansung
+  University signature at top-left and the engraved SK monogram opposite.
+  Ground: satin silver (#d0d2cf, brushed grain over #e6e7e3 → #b3b7b5) in
+  light; blackened titanium (#17191c) with the lights down. On wide screens
+  the card rests on a graphite desk (#34383c, #07080a dark) and keeps the
+  1.6 business-card proportion. Everything sits on the card face: university
+  signature top-left, monogram top-right, the name engraved large with a
+  small Ph.D. mark beside it, one groove, contact lines with a stamp-like
+  copy control, and a small request link at the foot.
+*/
+
+:root{
+  color-scheme: light dark;
+  --stage: #34383c;
+  --stage-glow: rgba(255,255,255,.10);
+  --metal-1: #e8e9e5;
+  --metal-2: #c7cac8;
+  --metal-3: #dbddda;
+  --metal-4: #b0b4b2;
+  --ink: #1c1f22;
+  --ink-soft: #484d51;
+  --ink-label: #383c40;
+  --line: rgba(28,31,34,.20);
+  --line-strong: rgba(28,31,34,.42);
+  --gold: #7d5d27;
+  --sheen: rgba(255,255,255,.85);
+  --shadow: rgba(8,10,12,.55);
+  --edge: rgba(255,255,255,.75);
+  --press-light: rgba(255,255,255,.72);
+  --stamp-text: #f2f0ea;
+  --tag-fill: rgba(28,31,34,.055);
+  --tag-inset: rgba(0,0,0,.14);
+  --grain-opacity: .5;
+  --grain-blend: overlay;
+  --name-stroke: #f7f8f3;
+  --name-stroke-width: 2.5px;
+  --name-shadow: 0 1px 0 rgba(8,10,12,.30), 0 0 2px rgba(8,10,12,.30);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --stage: #07080a;
+    --stage-glow: rgba(255,255,255,.06);
+    --metal-1: #2b2e32;
+    --metal-2: #15171a;
+    --metal-3: #1f2226;
+    --metal-4: #0d0f11;
+    --ink: #f1efe8;
+    --ink-soft: #b8b5ac;
+    --ink-label: #cfccc3;
+    --line: rgba(241,239,232,.17);
+    --line-strong: rgba(241,239,232,.38);
+    --gold: #d3ae68;
+    --sheen: rgba(255,255,255,.20);
+    --shadow: rgba(0,0,0,.70);
+    --edge: rgba(255,255,255,.16);
+    --press-light: rgba(255,255,255,.12);
+    --stamp-text: #111315;
+    --tag-fill: rgba(241,239,232,.07);
+    --tag-inset: rgba(0,0,0,.45);
+    --grain-opacity: .38;
+    --grain-blend: soft-light;
+    --name-stroke: #464d55;
+    --name-stroke-width: 2.5px;
+    --name-shadow: 0 1px 0 rgba(0,0,0,.72), 0 0 1.5px rgba(241,239,232,.30);
+  }
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin: 0; padding: 0; }
+html{
+  background: var(--stage);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body{
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(110% 70% at 50% 0%, var(--stage-glow), transparent 60%),
+    var(--stage);
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage{
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+
+.card{
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 24px 20px;
+  border-radius: 26px;
+  background-color: var(--metal-2);
+  background-image:
+    var(--grain),
+    radial-gradient(130% 55% at 12% 0%, var(--metal-1), transparent 62%),
+    linear-gradient(158deg, var(--metal-3) 0%, var(--metal-2) 48%, var(--metal-4) 80%, var(--metal-3) 100%);
+  background-blend-mode: var(--grain-blend), normal, normal;
+  background-size: 400px 400px, auto, auto;
+  box-shadow:
+    inset 0 1px 0 var(--edge),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    inset 1px 0 0 rgba(255,255,255,.16),
+    0 22px 54px -14px var(--shadow);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Fine brushed streaks */
+.card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.035) 1px 2px, transparent 2px 3px);
+  background-size: 400px 400px, 100% 3px;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  border-radius: inherit;
+}
+
+/* Light caught on the metal face */
+.sheen{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(58% 48% at var(--mx, 20%) var(--my, 6%), var(--sheen), transparent 72%);
+  opacity: .85;
+  transition: opacity .35s ease;
+}
+
+.card > section, .card > .groove, .card > .foot{ position: relative; z-index: 1; }
+
+.identity{
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 6vh, 64px);
+  padding-bottom: 24px;
+}
+
+.crest{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Official Hansung University signature (HSU Blue, transparent PNG) */
+.hsu-logo{
+  display: block;
+  width: clamp(140px, 41vw, 176px);
+  height: auto;
+  flex: 0 1 auto;
+  filter: drop-shadow(0 1px 0 var(--press-light));
+}
+@media (prefers-color-scheme: dark){
+  .hsu-logo{ filter: brightness(2.05) saturate(1.02) drop-shadow(0 1px 0 rgba(0,0,0,.55)); }
+}
+
+.emblem{
+  width: clamp(46px, 13vw, 56px);
+  height: clamp(46px, 13vw, 56px);
+  color: var(--ink-soft);
+  flex: none;
+  filter: drop-shadow(0 1px 0 var(--press-light));
+}
+.emblem .dot{ fill: var(--gold); }
+
+.name-block{ display: flex; flex-direction: column; gap: 14px; }
+
+.name-row{
+  display: flex;
+  align-items: flex-end;
+  align-self: flex-start;
+  gap: clamp(8px, 2.4vw, 16px);
+  max-width: 100%;
+}
+
+/* Small engraved degree mark beside the name */
+.degree{
+  flex: none;
+  margin-bottom: clamp(4px, 1.1vw, 9px);
+  padding: 5px 8px 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--tag-fill);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(11px, 3.1vw, 14px);
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1;
+  color: var(--ink-label);
+  white-space: nowrap;
+  text-shadow: 0 1px 0 var(--press-light);
+  box-shadow: inset 0 1px 1px var(--tag-inset), 0 1px 0 var(--press-light);
+}
+
+/* Engraved name: carved outline (stroke behind fill) sized so the Latin
+   letterforms stay crisp; the Bodoni hairlines want a lighter hand than the
+   Korean strokes did */
+.name-main{
+  align-self: flex-start;
+  margin: 0;
+  font-family: "Bodoni Moda", "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(44px, 13.9vw, 78px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: var(--ink);
+  paint-order: stroke fill;
+  -webkit-paint-order: stroke fill;
+  -webkit-text-stroke: var(--name-stroke-width) var(--name-stroke);
+  text-shadow: var(--name-shadow);
+}
+
+.name-en{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: "Bodoni Moda", "Times New Roman", serif;
+  font-size: clamp(18px, 5vw, 25px);
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 0 var(--press-light);
+}
+.name-en::before{
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: .95;
+  flex: none;
+}
+
+.roles{
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: -2px 0 0;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(15px, 4vw, 20px);
+  font-weight: 500;
+  letter-spacing: .005em;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 0 var(--press-light);
+}
+.roles p{ margin: 0; }
+.roles .role-main{ color: var(--ink); font-weight: 600; }
+.roles .role-dept{ text-wrap: pretty; }
+
+.career{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  margin: 0;
+  text-shadow: 0 1px 0 var(--press-light);
+}
+.career-text{
+  font-size: clamp(14px, 3.8vw, 18px);
+  font-weight: 500;
+  letter-spacing: .005em;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.interests{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 8px;
+  margin: 2px 0 0;
+}
+
+.interests-label,
+.career-label{
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  color: var(--ink-label);
+  text-shadow: 0 1px 0 var(--press-light);
+}
+.interests-label{ margin-right: 2px; }
+
+.tag{
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 11px 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--tag-fill);
+  font-size: clamp(14px, 3.9vw, 16px);
+  font-weight: 500;
+  letter-spacing: .005em;
+  line-height: 1.3;
+  color: var(--ink);
+  text-shadow: 0 1px 0 var(--press-light);
+  box-shadow: inset 0 1px 1px var(--tag-inset), 0 1px 0 var(--press-light);
+}
+
+/* Engraved groove between name and contacts */
+.groove{
+  height: 1px;
+  margin: 0 0 18px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 10%, var(--line-strong) 90%, transparent);
+  box-shadow: 0 1px 0 var(--press-light);
+}
+
+.contacts{ display: flex; flex-direction: column; }
+
+.contact{ padding: 12px 0 14px; }
+.contact + .contact{ border-top: 1px solid var(--line); }
+
+.label{
+  display: block;
+  margin-bottom: 1px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+}
+
+.row{ display: flex; align-items: center; gap: 8px; }
+
+.value{
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 2px 0;
+  font-family: "Bodoni Moda", "Pretendard", serif;
+  font-size: clamp(18px, 5vw, 25px);
+  font-weight: 500;
+  letter-spacing: .015em;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  text-decoration-color: var(--line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.value:hover{ text-decoration-color: var(--gold); }
+
+.value-static{
+  text-decoration: none;
+  color: var(--ink);
+  cursor: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.value-static:hover{ text-decoration-color: transparent; }
+
+.copy{
+  flex: 0 0 auto;
+  min-width: 91px;
+  height: 44px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease;
+}
+.copy svg{ width: 15px; height: 15px; flex: none; }
+.copy .icon-check{ display: none; }
+.copy:hover{ border-color: var(--ink-soft); }
+.copy:active{ transform: scale(.95); }
+.copy[data-done="true"]{
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--stamp-text);
+  animation: stamp .3s cubic-bezier(.2,.9,.3,1.25);
+}
+.copy[data-done="true"] .icon-copy{ display: none; }
+.copy[data-done="true"] .icon-check{ display: inline; }
+
+@keyframes stamp{
+  0%{ transform: scale(1.08); }
+  55%{ transform: scale(.95); }
+  100%{ transform: scale(1); }
+}
+
+.foot{ padding-top: 14px; }
+
+.lang-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 2px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--line-strong);
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.lang-link svg{ width: 15px; height: 15px; flex: none; }
+.lang-link:hover{ color: var(--ink); text-decoration-color: var(--gold); }
+
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sr-only{
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Wide: the card rests on a graphite desk in business-card proportion ── */
+@media (min-width: 760px){
+  :root{ --name-stroke-width: 3.5px; }
+
+  .stage{
+    place-items: center;
+    padding: clamp(20px, 4vmin, 48px);
+    padding-bottom: max(clamp(20px, 4vmin, 48px), env(safe-area-inset-bottom));
+    padding-top: max(clamp(20px, 4vmin, 48px), env(safe-area-inset-top));
+  }
+
+  .card{
+    width: min(960px, 92vw);
+    min-height: clamp(430px, 62vw, 592px);
+    max-height: none;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) 1px minmax(0, .94fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(24px, 3.6vw, 52px);
+    padding: clamp(28px, 4.2vw, 56px) clamp(28px, 4.2vw, 58px) clamp(22px, 2.8vw, 38px);
+    background-image:
+      var(--grain),
+      radial-gradient(120% 90% at 10% 0%, var(--metal-1), transparent 60%),
+      linear-gradient(142deg, var(--metal-3) 0%, var(--metal-2) 46%, var(--metal-4) 78%, var(--metal-3) 100%);
+  }
+
+  .identity{
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-bottom: 4px;
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .groove{
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 1px;
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, transparent, var(--line-strong) 10%, var(--line-strong) 90%, transparent);
+    box-shadow: 1px 0 0 var(--press-light);
+    align-self: stretch;
+  }
+
+  .hsu-logo{ width: clamp(176px, 19vw, 232px); }
+  .emblem{ width: clamp(46px, 4.6vw, 58px); height: clamp(46px, 4.6vw, 58px); }
+
+  .name-main{ font-size: clamp(54px, 7.2vw, 72px); }
+  .name-row{ gap: clamp(12px, 1.5vw, 20px); }
+  .degree{
+    margin-bottom: clamp(7px, 1.1vw, 15px);
+    padding: 6px 10px 5px 12px;
+    font-size: clamp(13px, 1.25vw, 17px);
+  }
+  .name-en{ font-size: clamp(19px, 1.9vw, 27px); }
+  .roles{ font-size: clamp(17px, 1.6vw, 21px); }
+  .career-text{ font-size: clamp(15px, 1.25vw, 15.5px); }
+  .interests{ gap: 9px 9px; }
+  .interests-label{ flex-basis: 100%; margin-right: 0; }
+  .tag{ font-size: clamp(14px, 1.25vw, 16px); }
+
+  .contacts{ grid-column: 3; grid-row: 1; align-self: center; }
+
+  .value{ font-size: clamp(15px, 1.7vw, 21.5px); }
+
+  .foot{
+    grid-column: 3;
+    grid-row: 2;
+    padding-top: 10px;
+  }
+
+  .lang-link{ font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .card{ transform: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="card" aria-label="Sean Kim digital business card">
+    <div class="sheen" aria-hidden="true"></div>
+
+    <section class="identity">
+      <header class="crest">
+        <img class="hsu-logo" src="hansung-univ-logo.png" width="847" height="149" alt="Hansung University logo">
+        <svg class="emblem" viewBox="0 0 72 72" role="img" aria-label="Sean Kim SK monogram">
+          <circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+          <circle cx="36" cy="36" r="29.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".38"/>
+          <text x="36" y="43" text-anchor="middle" font-family="'Bodoni Moda', Georgia, serif" font-size="21" font-weight="500" letter-spacing="1.4" fill="currentColor">SK</text>
+          <circle class="dot" cx="36" cy="6.2" r="1.6"/>
+        </svg>
+      </header>
+
+      <div class="name-block">
+        <div class="name-row">
+          <h1 class="name-main">Sean Kim</h1>
+          <span class="degree">Ph.D.</span>
+        </div>
+        <p class="name-en"><span>Seungcheon Kim</span></p>
+        <div class="roles">
+          <p class="role-main">Hansung University</p>
+          <p class="role-dept">Professor, Department of Convergence Security</p>
+        </div>
+        <p class="career"><span class="career-label">Career</span><span class="career-text">Former Director of the Office of International Affairs</span></p>
+        <div class="interests" role="group" aria-label="Research interests">
+          <span class="interests-label">Research Interests</span>
+          <span class="tag">Network Security</span>
+          <span class="tag">AI Security</span>
+          <span class="tag">Blockchain</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="groove" aria-hidden="true"></div>
+
+    <section class="contacts" aria-label="Contact">
+      <div class="contact">
+        <span class="label">Work Email</span>
+        <div class="row">
+          <a class="value" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kimsc@hansung.ac.kr" target="_blank" rel="noopener" aria-label="Compose an email to kimsc@hansung.ac.kr in Gmail">kimsc@hansung.ac.kr</a>
+          <button class="copy" type="button" data-copy="kimsc@hansung.ac.kr" data-name="Work email address" aria-label="Copy work email address">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="contact">
+        <span class="label">Personal Email</span>
+        <div class="row">
+          <a class="value" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=seanykimy@gmail.com" target="_blank" rel="noopener" aria-label="Compose an email to seanykimy@gmail.com in Gmail">seanykimy@gmail.com</a>
+          <button class="copy" type="button" data-copy="seanykimy@gmail.com" data-name="Personal email address" aria-label="Copy personal email address">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="contact">
+        <span class="label">Phone</span>
+        <div class="row">
+          <a class="value" href="tel:+821022882053" aria-label="Call +82 10-2288-2053">+82 10-2288-2053</a>
+          <button class="copy" type="button" data-copy="+82 10-2288-2053" data-name="Phone number" aria-label="Copy phone number">
+            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a class="lang-link" href="../" lang="ko" hreflang="ko" aria-label="한국어로 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        한국어
+      </a>
+    </footer>
+  </article>
+</main>
+
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+  var card = document.querySelector('.card');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* A slight tilt and a moving sheen when a mouse passes over the card */
+  if (card && fine.matches && !calm.matches){
+    var raf = 0;
+    card.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = card.getBoundingClientRect();
+      var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function(){
+        card.style.setProperty('--ry', ((px - .5) * 4.8).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((.5 - py) * 3.8).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      });
+    });
+    card.addEventListener('pointerleave', function(){
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--mx', '20%');
+      card.style.setProperty('--my', '6%');
+    });
+  }
+
+  /* One-tap copy through the WebView's own copy command, with the address
+     left selectable as a backup */
+  var live = document.getElementById('live');
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (err){
+      return false;
+    }
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    var label = btn.querySelector('.copy-label');
+    var original = label ? label.textContent : '';
+    var timer = 0;
+    btn.addEventListener('click', function(){
+      var ok = legacyCopy(btn.getAttribute('data-copy') || '');
+      clearTimeout(timer);
+      btn.removeAttribute('data-done');
+      /* restart the stamp animation */
+      void btn.offsetWidth;
+      if (ok){
+        btn.setAttribute('data-done', 'true');
+        if (label) label.textContent = 'Copied';
+        if (live) live.textContent = (btn.getAttribute('data-name') || 'Text') + ' copied.';
+      } else {
+        if (label) label.textContent = 'Try again';
+        if (live) live.textContent = 'Press and hold the address to select it, then copy.';
+      }
+      timer = setTimeout(function(){
+        btn.removeAttribute('data-done');
+        if (label) label.textContent = original;
+        if (live) live.textContent = '';
+      }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
